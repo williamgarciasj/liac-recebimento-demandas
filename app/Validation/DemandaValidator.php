@@ -13,6 +13,7 @@ final class DemandaValidator
         $obrigatorios = [
             'nome' => 'Informe seu nome.',
             'email' => 'Informe seu e-mail.',
+            'tipo_solicitante' => 'Selecione o tipo de solicitante.',
             'titulo' => 'Informe o título da demanda.',
             'descricao' => 'Descreva o problema ou a necessidade.',
             'publico_afetado' => 'Informe o público afetado.',

@@ -40,7 +40,7 @@ final class DemandaController
     /** @return array<string, string> */
     private function dadosDoFormulario(array $dados): array
     {
-        $campos = ['nome', 'email', 'telefone', 'instituicao', 'titulo', 'descricao', 'publico_afetado', 'tratamento_atual', 'resultado_esperado', 'informacoes_complementares'];
+        $campos = ['nome', 'email', 'tipo_solicitante', 'telefone', 'instituicao', 'titulo', 'descricao', 'publico_afetado', 'tratamento_atual', 'resultado_esperado', 'informacoes_complementares'];
         $resultado = [];
         foreach ($campos as $campo) {
             $resultado[$campo] = trim((string) ($dados[$campo] ?? ''));

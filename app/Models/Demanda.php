@@ -9,6 +9,7 @@ final class Demanda
     public function __construct(
         public readonly string $nome,
         public readonly string $email,
+        public readonly string $tipoSolicitante,
         public readonly string $telefone,
         public readonly string $instituicao,
         public readonly string $titulo,

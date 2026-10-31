@@ -17,6 +17,7 @@ final class DemandaService
         return new Demanda(
             trim((string) $dados['nome']),
             trim((string) $dados['email']),
+            trim((string) $dados['tipo_solicitante']),
             trim((string) ($dados['telefone'] ?? '')),
             trim((string) ($dados['instituicao'] ?? '')),
             trim((string) $dados['titulo']),
