@@ -23,7 +23,9 @@ if (!isset($_SESSION['csrf_token'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $controller = new App\Controllers\DemandaController(
         new App\Validation\DemandaValidator(),
-        new App\Services\DemandaService(),
+        new App\Services\DemandaService(
+            new App\Repositories\PdoDemandaRepository($config['database']),
+        ),
     );
     $controller->enviar($_POST);
 }

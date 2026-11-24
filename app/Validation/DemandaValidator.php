@@ -6,6 +6,17 @@ namespace App\Validation;
 
 final class DemandaValidator
 {
+    public const TIPOS_SOLICITANTE = [
+        'Cidadão(ã)', 'Comunidade', 'Escola', 'Empresa',
+        'Associação ou organização', 'Órgão público', 'Outro',
+    ];
+
+    private const LIMITES = [
+        'nome' => 150, 'email' => 254, 'telefone' => 30, 'instituicao' => 200, 'titulo' => 150,
+        'descricao' => 5000, 'publico_afetado' => 5000, 'tratamento_atual' => 5000,
+        'resultado_esperado' => 5000, 'informacoes_complementares' => 5000,
+    ];
+
     /** @return array<string, string> */
     public function validate(array $dados): array
     {
@@ -32,9 +43,14 @@ final class DemandaValidator
             $erros['email'] = 'Informe um e-mail válido.';
         }
 
-        foreach (['nome', 'titulo'] as $campo) {
-            if (mb_strlen(trim((string) ($dados[$campo] ?? ''))) > 150) {
-                $erros[$campo] = 'Use no máximo 150 caracteres.';
+        $tipo = trim((string) ($dados['tipo_solicitante'] ?? ''));
+        if ($tipo !== '' && !in_array($tipo, self::TIPOS_SOLICITANTE, true)) {
+            $erros['tipo_solicitante'] = 'Selecione um tipo de solicitante válido.';
+        }
+
+        foreach (self::LIMITES as $campo => $maximo) {
+            if (mb_strlen(trim((string) ($dados[$campo] ?? ''))) > $maximo) {
+                $erros[$campo] = "Use no máximo {$maximo} caracteres.";
             }
         }
 
