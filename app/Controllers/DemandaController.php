@@ -32,7 +32,15 @@ final class DemandaController
             $this->redirecionar();
         }
 
-        $this->service->registrar($dados);
+        try {
+            $this->service->registrar($dados);
+        } catch (\Throwable $e) {
+            error_log('[LIAC] Falha ao registrar demanda: ' . $e::class . ' - ' . strtok($e->getMessage(), "\n"));
+            $_SESSION['form_errors'] = ['geral' => 'Não conseguimos registrar sua demanda agora. Seus dados foram mantidos no formulário; tente novamente em alguns minutos.'];
+            $_SESSION['old_input'] = $dados;
+            $this->redirecionar();
+        }
+
         $_SESSION['success_message'] = 'Demanda enviada com sucesso! O LIAC fará a triagem e poderá entrar em contato pelo e-mail informado.';
         $this->redirecionar();
     }

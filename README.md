@@ -56,11 +56,11 @@ Os valores exibidos voltam escapados com `htmlspecialchars`, evitando que conte�
 
 ## Próximas etapas
 
-Ainda não há banco de dados, painel administrativo, autenticação, notificações, upload ou e-mail. A confirmação atual representa o recebimento válido pela aplicação; nenhuma demanda é persistida nesta versão.
+Ainda não há painel administrativo, autenticação, notificações, upload ou e-mail.
 
-## Adicionar banco de dados futuramente
+## Banco de dados
 
-Definido o banco pelo LIAC, crie uma classe que implemente `App\\Repositories\\DemandaRepositoryInterface` usando PDO e consultas parametrizadas. Crie a conexão em `config/database.php`, com host, nome do banco e credenciais vindos de variáveis de ambiente. Injete esse repositório em `DemandaService` e chame `salvar($demanda)`. Assim, a página, o controlador e a validação não precisam ser reescritos.
+As demandas válidas são gravadas no banco por `App\Repositories\PdoDemandaRepository` (PDO e consultas parametrizadas). Scripts SQL em `database/`, configuração em `config/database.php` e `.env` (modelo em `.env.example`). Passo a passo de instalação, teste e decisões a combinar: [`docs/banco-de-dados.md`](docs/banco-de-dados.md).
 
 ## Produção
 
